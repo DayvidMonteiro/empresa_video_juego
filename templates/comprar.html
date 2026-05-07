@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Tienda{% endblock %}
+
+{% block content %}
+<div class="gc-container">
+    <div class="page-header">
+        <h1 class="page-title">Tienda de <span>Juegos</span></h1>
+        <a href="/dashboard" class="btn-secondary"><i class="fas fa-arrow-left"></i> Volver</a>
+    </div>
+
+    <div class="saldo-bar">
+        <i class="fas fa-coins text-green"></i>
+        Saldo disponible: <span class="amount">{{ saldo }} €</span>
+    </div>
+
+    <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" class="search-input" placeholder="Buscar juegos...">
+    </div>
+
+    <div class="games-grid">
+        {% for juego in juegos %}
+        <div class="game-card" style="animation-delay:{{ loop.index0 * 0.05 }}s">
+            <div class="game-card-genre"><i class="fas fa-tag"></i> {{ juego[2] }}</div>
+            <h3>{{ juego[1] }}</h3>
+            <div class="price">{{ juego[3] }} €</div>
+            <div class="actions">
+                <form method="POST" action="/comprar">
+                    <input type="hidden" name="id_juego" value="{{ juego[0] }}">
+                    <button type="submit" class="btn-primary btn-sm">
+                        <i class="fas fa-shopping-cart"></i> Comprar
+                    </button>
+                </form>
+            </div>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-gamepad"></i>
+            <p>No hay juegos disponibles.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Gestión de Usuarios{% endblock %}
+
+{% block content %}
+<div class="gc-container">
+    <div class="page-header">
+        <h1 class="page-title">Gestión de <span>Usuarios</span></h1>
+        <div style="display:flex; gap:0.5rem;">
+            <a href="/admin/recargar-saldo" class="btn-secondary btn-sm">
+                <i class="fas fa-wallet"></i> Recargar saldo
+            </a>
+            <a href="/dashboard" class="btn-secondary"><i class="fas fa-arrow-left"></i> Volver</a>
+        </div>
+    </div>
+
+    {% if usuarios %}
+    <div class="table-wrapper" style="animation: fadeInUp 0.4s ease both;">
+        <table class="gc-table">
+            <thead>
+                <tr>
+                    <th>Usuario</th>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>Rol</th>
+                    <th>Saldo</th>
+                    <th>Nivel</th>
+                    <th>Juegos</th>
+                    <th>Horas</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in usuarios %}
+                <tr>
+                    <td class="font-orb" style="font-size:0.78rem; color:var(--accent-cyan);">{{ u[0] }}</td>
+                    <td>{{ u[1] or '—' }}</td>
+                    <td class="text-muted" style="font-size:0.82rem;">{{ u[7] or '—' }}</td>
+                    <td>
+                        <span class="badge {% if u[2]=='admin' %}badge-admin{% else %}badge-normal{% endif %}">
+                            {{ u[2] }}
+                        </span>
+                    </td>
+                    <td class="font-orb text-green" style="font-size:0.82rem;">
+                        {{ u[3] if u[3] is not none else '—' }} €
+                    </td>
+                    <td>
+                        {% if u[4] %}
+                        <span class="badge badge-{{ u[4] }}">{{ u[4] }}</span>
+                        {% else %}—{% endif %}
+                    </td>
+                    <td class="text-cyan font-orb" style="font-size:0.8rem;">{{ u[5] }}</td>
+                    <td class="text-muted font-orb" style="font-size:0.8rem;">{{ "%.1f"|format(u[6]) }} h</td>
+                    <td>
+                        <div class="table-actions">
+                            <a href="/admin/participantes/editar/{{ u[8] }}" class="btn-secondary btn-sm">
+                                <i class="fas fa-edit"></i> Editar
+                            </a>
+                            <form method="POST" action="/admin/participantes/eliminar/{{ u[8] }}" style="display:inline"
+                                  onsubmit="return confirm('¿Eliminar a {{ u[0] }}? Esta acción no se puede deshacer.')">
+                                <button type="submit" class="btn-danger btn-sm">
+                                    <i class="fas fa-trash"></i> Eliminar
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fas fa-users"></i>
+        <p>No hay usuarios registrados.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

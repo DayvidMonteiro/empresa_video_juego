@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Editar Participante{% endblock %}
+
+{% block content %}
+<div class="gc-container">
+    <div class="page-header">
+        <h1 class="page-title">Editar <span>Participante</span></h1>
+        <a href="/admin/usuarios" class="btn-secondary"><i class="fas fa-arrow-left"></i> Volver</a>
+    </div>
+
+    <div class="form-card">
+        <form method="POST" action="/admin/participantes/editar/{{ jugador[0] }}">
+            <div class="form-group">
+                <label for="nombre">Nombre completo</label>
+                <input type="text" name="nombre" id="nombre" required value="{{ jugador[1] }}">
+            </div>
+            <div class="form-group">
+                <label for="email">Correo electrónico</label>
+                <input type="email" name="email" id="email" required value="{{ jugador[2] or '' }}">
+            </div>
+            <div class="form-group">
+                <label for="nivel">Nivel</label>
+                <select name="nivel" id="nivel" required>
+                    <option value="amateur" {% if jugador[3] == 'amateur' %}selected{% endif %}>Amateur</option>
+                    <option value="normal"  {% if jugador[3] == 'normal'  %}selected{% endif %}>Normal</option>
+                    <option value="expert"  {% if jugador[3] == 'expert'  %}selected{% endif %}>Expert</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-primary">
+                <i class="fas fa-save"></i> Guardar cambios
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

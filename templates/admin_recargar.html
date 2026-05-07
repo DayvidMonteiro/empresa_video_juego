@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Recargar Saldo{% endblock %}
+
+{% block content %}
+<div class="gc-container">
+    <div class="page-header">
+        <h1 class="page-title"><span>Recargar</span> Saldo</h1>
+        <a href="/dashboard" class="btn-secondary"><i class="fas fa-arrow-left"></i> Volver</a>
+    </div>
+
+    <div class="form-card" style="margin-bottom:2rem;">
+        <form method="POST" action="/admin/recargar-saldo">
+            <div class="form-group">
+                <label for="id_jugador">Jugador</label>
+                <select name="id_jugador" id="id_jugador" required>
+                    <option value="">Selecciona un jugador</option>
+                    {% for jugador in jugadores %}
+                    <option value="{{ jugador[0] }}">{{ jugador[1] }} — {{ jugador[2] }} €</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="cantidad">Cantidad a recargar (€) <span class="text-muted">1 – 1000</span></label>
+                <input type="number" name="cantidad" id="cantidad" min="1" max="1000" step="1" required>
+            </div>
+            <button type="submit" class="btn-primary">
+                <i class="fas fa-wallet"></i> Recargar saldo
+            </button>
+        </form>
+    </div>
+
+    <p class="section-title">Estado actual de jugadores</p>
+    <div class="table-wrapper" style="animation: fadeInUp 0.4s ease both 0.1s;">
+        <table class="gc-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Saldo</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for jugador in jugadores %}
+                <tr>
+                    <td class="text-muted font-orb" style="font-size:0.75rem;">{{ jugador[0] }}</td>
+                    <td>{{ jugador[1] }}</td>
+                    <td class="font-orb text-green">{{ jugador[2] }} €</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

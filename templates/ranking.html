@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Ranking Jugadores{% endblock %}
+
+{% block content %}
+<div class="gc-container">
+    <div class="page-header">
+        <h1 class="page-title"><span>Ranking</span> de Jugadores</h1>
+        <div style="display:flex; gap:0.5rem;">
+            <a href="/exportar/ranking" class="btn-secondary btn-sm"><i class="fas fa-download"></i> CSV</a>
+            <a href="/dashboard" class="btn-secondary"><i class="fas fa-arrow-left"></i> Volver</a>
+        </div>
+    </div>
+
+    {% if ranking %}
+
+    {% if ranking|length >= 3 %}
+    <div class="ranking-podium">
+        <div class="podium-card silver" style="animation-delay:0.1s; margin-top:1.5rem;">
+            <span class="podium-medal">🥈</span>
+            <div class="podium-name">{{ ranking[1][0] }}</div>
+            <div class="podium-hours">{{ "%.1f"|format(ranking[1][1]) }}h</div>
+        </div>
+        <div class="podium-card gold" style="animation-delay:0s;">
+            <span class="podium-medal">🥇</span>
+            <div class="podium-name">{{ ranking[0][0] }}</div>
+            <div class="podium-hours">{{ "%.1f"|format(ranking[0][1]) }}h</div>
+        </div>
+        <div class="podium-card bronze" style="animation-delay:0.2s; margin-top:2rem;">
+            <span class="podium-medal">🥉</span>
+            <div class="podium-name">{{ ranking[2][0] }}</div>
+            <div class="podium-hours">{{ "%.1f"|format(ranking[2][1]) }}h</div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% set max_horas = ranking[0][1] if ranking[0][1] > 0 else 1 %}
+
+    <div class="table-wrapper" style="animation: fadeInUp 0.4s ease both;">
+        <table class="gc-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Jugador</th>
+                    <th>Horas jugadas</th>
+                    <th>Progreso</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for jugador in ranking %}
+                <tr>
+                    <td class="font-orb text-muted">{{ loop.index }}º</td>
+                    <td>
+                        {% if loop.index == 1 %}<span style="color:var(--accent-amber)">🥇 </span>
+                        {% elif loop.index == 2 %}<span>🥈 </span>
+                        {% elif loop.index == 3 %}<span style="color:#cd7f32">🥉 </span>
+                        {% endif %}
+                        {{ jugador[0] }}
+                    </td>
+                    <td class="font-orb text-cyan">{{ "%.1f"|format(jugador[1]) }} h</td>
+                    <td style="min-width:140px;">
+                        <div class="progress-bar-wrap">
+                            <div class="progress-bar" style="width:{{ (jugador[1] / max_horas * 100)|round|int }}%"></div>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+    <div class="empty-state">
+        <i class="fas fa-trophy"></i>
+        <p>No hay sesiones registradas aún.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

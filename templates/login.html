@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Iniciar Sesión{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-logo">
+            <i class="fas fa-gamepad logo-icon"></i>
+            <h1>GAMECORP</h1>
+            <p>MANAGER</p>
+        </div>
+
+        <h2>Iniciar Sesión</h2>
+
+        <form method="POST" action="/login">
+            <div class="form-group">
+                <label for="username">Usuario</label>
+                <input type="text" id="username" name="username" required autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" name="password" required autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">
+                <i class="fas fa-sign-in-alt"></i> Entrar
+            </button>
+        </form>
+
+        <hr class="auth-divider">
+
+        <div class="auth-link">
+            ¿No tienes cuenta? <a href="/register">Regístrate aquí</a>
+        </div>
+
+        <div class="demo-box">
+            <div class="demo-title">Credenciales de demo</div>
+            <div>Admin: <strong style="color:var(--accent-purple)">admin</strong> / admin123</div>
+            <div>Jugador: <strong style="color:var(--accent-cyan)">player1</strong> / player123</div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Mis Compras{% endblock %}
+
+{% block content %}
+<div class="gc-container">
+    <div class="page-header">
+        <h1 class="page-title">Historial de <span>Compras</span></h1>
+        <a href="/dashboard" class="btn-secondary"><i class="fas fa-arrow-left"></i> Volver</a>
+    </div>
+
+    {% if compras %}
+    <div class="table-wrapper" style="animation: fadeInUp 0.4s ease both;">
+        <table class="gc-table">
+            <thead>
+                <tr>
+                    <th><i class="fas fa-gamepad"></i> Videojuego</th>
+                    <th><i class="fas fa-calendar"></i> Fecha</th>
+                    <th><i class="fas fa-coins"></i> Precio</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for compra in compras %}
+                <tr>
+                    <td>{{ compra[0] }}</td>
+                    <td class="text-muted">{{ compra[1] }}</td>
+                    <td class="font-orb text-green">{{ compra[2] }} €</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fas fa-receipt"></i>
+        <p>No has realizado ninguna compra aún.</p>
+        <a href="/comprar" class="btn-primary" style="margin-top:1rem;">
+            <i class="fas fa-shopping-cart"></i> Ir a la tienda
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Ranking Videojuegos{% endblock %}
+
+{% block content %}
+<div class="gc-container">
+    <div class="page-header">
+        <h1 class="page-title">Top <span>Videojuegos</span></h1>
+        <div style="display:flex; gap:0.5rem;">
+            <a href="/exportar/juegos" class="btn-secondary btn-sm"><i class="fas fa-download"></i> CSV</a>
+            <a href="/dashboard" class="btn-secondary"><i class="fas fa-arrow-left"></i> Volver</a>
+        </div>
+    </div>
+
+    {% if ranking %}
+    {% set max_horas = ranking[0][1] if ranking[0][1] > 0 else 1 %}
+
+    <div class="table-wrapper" style="animation: fadeInUp 0.4s ease both;">
+        <table class="gc-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Videojuego</th>
+                    <th>Horas totales</th>
+                    <th>Progreso</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for juego in ranking %}
+                <tr>
+                    <td class="font-orb text-muted">{{ loop.index }}º</td>
+                    <td>
+                        {% if loop.index == 1 %}<span style="color:var(--accent-amber)">🥇 </span>
+                        {% elif loop.index == 2 %}<span>🥈 </span>
+                        {% elif loop.index == 3 %}<span style="color:#cd7f32">🥉 </span>
+                        {% endif %}
+                        {{ juego[0] }}
+                    </td>
+                    <td class="font-orb text-cyan">{{ "%.1f"|format(juego[1]) }} h</td>
+                    <td style="min-width:140px;">
+                        <div class="progress-bar-wrap">
+                            <div class="progress-bar" style="width:{{ (juego[1] / max_horas * 100)|round|int }}%"></div>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fas fa-gamepad"></i>
+        <p>No hay sesiones registradas aún.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
