@@ -3,6 +3,7 @@
 
 from flask import Flask, render_template, session, redirect, flash
 import logging
+import os
 import config
 
 # Importar módulos
@@ -44,6 +45,7 @@ init_ranking(empresa)
 app.register_blueprint(auth_bp)
 app.register_blueprint(store_bp)
 app.register_blueprint(ranking_bp)
+
 
 
 @app.route("/")
@@ -182,9 +184,8 @@ def insertar_datos_prueba():
     print("  - player1 / player123 (rol: jugador)")
 
 
-if __name__ == "__main__":
-    # Insertar datos de prueba la primera vez
-    insertar_datos_prueba()
+insertar_datos_prueba()
 
-    # Ejecutar la aplicación
-    app.run(debug=True, host="127.0.0.1", port=5000)
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 5000))
+    app.run(debug=False, host="0.0.0.0", port=port)
