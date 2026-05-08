@@ -19,6 +19,7 @@ def init_store(empresa_instance, database):
 
 @store_bp.route("/admin/juegos/nuevo", methods=["GET", "POST"])
 def admin_juego_nuevo():
+    """Formulario para crear un nuevo videojuego en el catálogo (solo admin)."""
     if "usuario_id" not in session:
         return redirect("/login")
     if session.get("rol") != "admin":
@@ -55,6 +56,7 @@ def admin_juego_nuevo():
 
 @store_bp.route("/admin/juegos/editar/<int:id_juego>", methods=["GET", "POST"])
 def admin_juego_editar(id_juego):
+    """Formulario para editar nombre, género y precio de un juego existente (solo admin)."""
     if "usuario_id" not in session:
         return redirect("/login")
     if session.get("rol") != "admin":
@@ -101,6 +103,7 @@ def admin_juego_editar(id_juego):
 
 @store_bp.route("/admin/juegos/eliminar/<int:id_juego>", methods=["POST"])
 def admin_juego_eliminar(id_juego):
+    """Elimina un juego y sus sesiones y compras asociadas en cascada (solo admin)."""
     if "usuario_id" not in session:
         return redirect("/login")
     if session.get("rol") != "admin":
@@ -117,6 +120,7 @@ def admin_juego_eliminar(id_juego):
 
 @store_bp.route("/admin/recargar-saldo", methods=["GET", "POST"])
 def admin_recargar_saldo():
+    """Permite al admin añadir créditos (1-1000 €) al saldo de cualquier jugador."""
     if "usuario_id" not in session:
         return redirect("/login")
     if session.get("rol") != "admin":
@@ -200,6 +204,7 @@ def mis_compras():
 
 @store_bp.route("/jugar", methods=["GET", "POST"])
 def jugar():
+    """Permite al jugador registrar horas de una sesión en un juego de su biblioteca."""
     if "usuario_id" not in session:
         return redirect("/login")
 

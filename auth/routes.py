@@ -51,6 +51,7 @@ def login():
 
 @auth_bp.route("/admin/usuarios")
 def admin_usuarios():
+    """Panel de administración: lista todos los usuarios con estadísticas agregadas."""
     if "usuario_id" not in session:
         return redirect("/login")
     if session.get("rol") != "admin":
@@ -75,6 +76,7 @@ def admin_usuarios():
 
 @auth_bp.route("/admin/participantes/editar/<int:id_jugador>", methods=["GET", "POST"])
 def admin_participante_editar(id_jugador):
+    """Formulario de edición de nombre, email y nivel de un jugador (solo admin)."""
     if "usuario_id" not in session:
         return redirect("/login")
     if session.get("rol") != "admin":
@@ -112,6 +114,7 @@ def admin_participante_editar(id_jugador):
 
 @auth_bp.route("/admin/participantes/eliminar/<int:id_jugador>", methods=["POST"])
 def admin_participante_eliminar(id_jugador):
+    """Elimina un jugador y todos sus datos asociados en cascada (solo admin)."""
     if "usuario_id" not in session:
         return redirect("/login")
     if session.get("rol") != "admin":

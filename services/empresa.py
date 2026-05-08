@@ -153,6 +153,18 @@ class EmpresaVideojuegos:
         return self.db.consultar("SELECT * FROM videojuegos")
 
     def obtener_jugador(self, id_jugador):
+        """
+        Hidrata un objeto Jugador completo desde la base de datos.
+
+        Carga el perfil base del jugador y lo enriquece con su biblioteca
+        de juegos comprados y el historial completo de sesiones.
+
+        Args:
+            id_jugador (int): ID del jugador a recuperar.
+
+        Returns:
+            Jugador: Objeto con juegos y sesiones cargados, o None si no existe.
+        """
         fila = self.db.consultar(
             "SELECT id_jugador, nombre, saldo FROM jugadores WHERE id_jugador = ?",
             (id_jugador,)
@@ -181,6 +193,18 @@ class EmpresaVideojuegos:
         return jugador
 
     def obtener_videojuego(self, id_juego):
+        """
+        Hidrata un objeto Videojuego completo desde la base de datos.
+
+        Carga los datos base del juego y lo enriquece con las horas totales
+        jugadas y el número total de ventas (compras únicas).
+
+        Args:
+            id_juego (int): ID del videojuego a recuperar.
+
+        Returns:
+            Videojuego: Objeto con estadísticas cargadas, o None si no existe.
+        """
         fila = self.db.consultar(
             "SELECT id_juego, nombre, genero, precio FROM videojuegos WHERE id_juego = ?",
             (id_juego,)

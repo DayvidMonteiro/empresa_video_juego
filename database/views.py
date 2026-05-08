@@ -1,4 +1,20 @@
 def crear_vistas(db):
+    """
+    Crea las vistas SQL de solo lectura en la base de datos.
+
+    Las vistas agrupan y enriquecen los datos de las tablas principales
+    para facilitar reportes, exportaciones y conexiones desde herramientas
+    de análisis como Power BI.
+
+    Vistas creadas:
+        - vista_jugadores:  KPIs por jugador (juegos, horas, gasto total)
+        - vista_videojuegos: KPIs por juego (compradores, horas, ingresos)
+        - vista_sesiones:   Sesiones con nombres de jugador y juego
+        - vista_compras:    Compras con nombres de jugador y juego
+
+    Args:
+        db (Database): Instancia de la clase Database con conexión activa.
+    """
     vistas = [
         """
         CREATE VIEW IF NOT EXISTS vista_jugadores AS
