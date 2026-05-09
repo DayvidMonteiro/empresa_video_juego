@@ -100,3 +100,15 @@ class Database:
 
         for query in queries:
             self.ejecutar(query)
+
+        self._migrar_columnas()
+
+    def _migrar_columnas(self):
+        """Agrega columnas nuevas a tablas existentes si aún no están presentes."""
+        columnas_existentes = {
+            row[1] for row in self.consultar("PRAGMA table_info(jugadores)")
+        }
+        if "nivel" not in columnas_existentes:
+            self.ejecutar("ALTER TABLE jugadores ADD COLUMN nivel TEXT DEFAULT 'normal'")
+        if "email" not in columnas_existentes:
+            self.ejecutar("ALTER TABLE jugadores ADD COLUMN email TEXT")
